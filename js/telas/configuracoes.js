@@ -1,35 +1,16 @@
-// Tela de configurações: tema escuro, atalhos do administrador e sair
+// Tela de configurações: tema escuro e sair
 
-const usuarioLogado = verificarLogin();
+const botaoTema = document.getElementById('alternar-tema');
+botaoTema.checked = buscarTemaSalvo() === 'dark';
 
-function trocarTema() {
-  const temaEscuroLigado = document.getElementById('alternar-tema').checked;
-  if (temaEscuroLigado) {
+botaoTema.addEventListener('change', function () {
+  if (botaoTema.checked) {
     aplicarTema('dark');
     mostrarMensagem('Modo escuro ativado.', 'info');
   } else {
     aplicarTema('light');
     mostrarMensagem('Modo claro ativado.', 'info');
   }
-}
+});
 
-function iniciarTela() {
-  preencherCabecalho(usuarioLogado);
-  mostrarMensagemGuardada();
-
-  document.getElementById('alternar-tema').checked = buscarTemaSalvo() === 'dark';
-
-  // Cadastrar usuários e logs aparecem só para o PORSCHE
-  if (!ehAdministrador(usuarioLogado)) {
-    for (const opcao of document.querySelectorAll('.somente-master')) {
-      opcao.classList.add('d-none');
-    }
-  }
-
-  document.getElementById('alternar-tema').addEventListener('change', trocarTema);
-  document.getElementById('botao-sair').addEventListener('click', sair);
-}
-
-if (usuarioLogado) {
-  iniciarTela();
-}
+document.getElementById('botao-sair').addEventListener('click', sair);

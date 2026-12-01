@@ -1,10 +1,4 @@
-// Tela de cadastro e edição de carro, com a ficha técnica da API Ninjas
-
-const usuarioLogado = verificarLogin();
-
-const CAMPOS_DO_CARRO = ['nome', 'marca', 'modelo', 'ano', 'km', 'placa', 'cor', 'seguro', 'revisao', 'observacao'];
-
-let carroEmEdicao = null;
+// Tela de cadastro de carro, com a ficha técnica da API Ninjas
 
 /* ---------- API Ninjas ---------- */
 
@@ -40,13 +34,13 @@ function montarTabelaDaFicha(lista) {
     const modelo = lista[i];
     linhas += `
       <tr>
-        <td>${escaparHtml(traduzir(modelo.year))}</td>
-        <td>${escaparHtml(traduzir(modelo.fuel_type))}</td>
-        <td>${escaparHtml(traduzir(modelo.transmission))}</td>
-        <td>${escaparHtml(traduzir(modelo.drive))}</td>
-        <td>${escaparHtml(traduzir(modelo.cylinders))}</td>
-        <td>${escaparHtml(traduzir(modelo.displacement))}</td>
-        <td>${escaparHtml(traduzir(modelo.class))}</td>
+        <td>${traduzir(modelo.year)}</td>
+        <td>${traduzir(modelo.fuel_type)}</td>
+        <td>${traduzir(modelo.transmission)}</td>
+        <td>${traduzir(modelo.drive)}</td>
+        <td>${traduzir(modelo.cylinders)}</td>
+        <td>${traduzir(modelo.displacement)}</td>
+        <td>${traduzir(modelo.class)}</td>
       </tr>`;
   }
   return `
@@ -71,7 +65,7 @@ async function consultarFichaTecnica() {
     return;
   }
   if (CONFIG.API_NINJAS_CHAVE === '') {
-    areaDaFicha.innerHTML = '<div class="alert alert-warning small mb-0">A chave da API Ninjas não foi configurada em <code>js/comum/config.js</code>.</div>';
+    areaDaFicha.innerHTML = '<div class="alert alert-warning small mb-0">A chave da API Ninjas não foi configurada em <code>js/comum.js</code>.</div>';
     return;
   }
 
@@ -86,25 +80,17 @@ async function consultarFichaTecnica() {
     const lista = await resposta.json();
 
     if (lista.length === 0) {
-      areaDaFicha.innerHTML = `<div class="alert alert-info small mb-0">Nenhuma ficha técnica encontrada para ${escaparHtml(marca)} ${escaparHtml(nome)}. A API Ninjas cobre principalmente modelos vendidos nos EUA (ex.: Toyota Corolla, Honda Civic).</div>`;
+      areaDaFicha.innerHTML = `<div class="alert alert-info small mb-0">Nenhuma ficha técnica encontrada para ${marca} ${nome}. A API Ninjas cobre principalmente modelos vendidos nos EUA (ex.: Toyota Corolla, Honda Civic).</div>`;
       return;
     }
     areaDaFicha.innerHTML = montarTabelaDaFicha(lista);
     mostrarMensagem('Ficha técnica carregada da API Ninjas.');
   } catch (erro) {
-    areaDaFicha.innerHTML = `<div class="alert alert-danger small mb-0">Não foi possível consultar a API Ninjas (${escaparHtml(erro.message)}). Verifique a chave e a conexão.</div>`;
+    areaDaFicha.innerHTML = `<div class="alert alert-danger small mb-0">Não foi possível consultar a API Ninjas (${erro.message}). Verifique a chave e a conexão.</div>`;
   }
 }
 
-/* ---------- salvar ---------- */
-
-function preencherFormulario(carro) {
-  document.getElementById('titulo-form').textContent = 'Editar carro';
-  document.getElementById('migalha').textContent = 'Editar carro';
-  for (const campo of CAMPOS_DO_CARRO) {
-    document.getElementById(campo).value = carro[campo];
-  }
-}
+/* ---------- salvar (simulação: confere os campos e mostra a mensagem de sucesso) ---------- */
 
 function salvarCarro(evento) {
   evento.preventDefault();
@@ -117,35 +103,9 @@ function salvarCarro(evento) {
     return;
   }
 
-  let carro = carroEmEdicao;
-  if (!carro) {
-    carro = { id: gerarNovoId('carros') };
-    banco.carros.push(carro);
-  }
-  for (const campo of CAMPOS_DO_CARRO) {
-    carro[campo] = document.getElementById(campo).value.trim();
-  }
-  carro.ano = Number(carro.ano);
-  carro.km = Number(carro.km);
-  carro.placa = carro.placa.toUpperCase();
-  salvarBanco();
-
-  guardarMensagemParaProximaPagina(`Carro ${carro.nome} salvo com sucesso!`);
+  guardarMensagemParaProximaPagina('Carro salvo com sucesso!');
   window.location.href = 'carros.html';
 }
 
-function iniciarTela() {
-  preencherCabecalho(usuarioLogado);
-  const idDoCarro = new URLSearchParams(window.location.search).get('id');
-  if (idDoCarro) {
-    carroEmEdicao = buscarPorId('carros', idDoCarro);
-    preencherFormulario(carroEmEdicao);
-  }
-
-  document.getElementById('botao-ficha').addEventListener('click', consultarFichaTecnica);
-  document.getElementById('form-carro').addEventListener('submit', salvarCarro);
-}
-
-if (usuarioLogado) {
-  iniciarTela();
-}
+document.getElementById('botao-ficha').addEventListener('click', consultarFichaTecnica);
+document.getElementById('form-carro').addEventListener('submit', salvarCarro);

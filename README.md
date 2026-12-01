@@ -15,7 +15,7 @@ Documento de projeto de interface, requisitos, protótipos e apresentação: [pa
 - **DataTables** nas listas de Carros, Reservas, Usuários e Logs
 - **API Ninjas – Cars API**: ficha técnica do modelo no cadastro de carro
 - **BrasilAPI – Feriados**: feriados nacionais marcados na Agenda
-- Dados salvos no `localStorage` do navegador (não há servidor/banco de dados)
+- Sem servidor nem banco de dados: o sistema simula o uso (só o login e o tema ficam salvos no `localStorage`)
 
 ## Como executar
 
@@ -29,17 +29,11 @@ Usuários de demonstração (senha `123456` para todos):
 | bruno | BMW |
 | alexandre | CIVIC |
 | maria | ONIX |
-| joao | UNO (tem um KM pendente, para demonstrar o bloqueio de agendamento) |
-
-### Onde os dados ficam salvos
-
-O trabalho usa só HTML, CSS e JavaScript (sem servidor nem banco de dados), então o sistema **simula** o uso da plataforma. Carros, reservas e usuários cadastrados ficam no `localStorage`, uma memória do próprio navegador. Por isso, o que uma pessoa cadastra aparece só no navegador dela, e não para os colegas.
-
-Para recomeçar com os dados de demonstração, limpe os dados do site no navegador.
+| joao | UNO |
 
 ### Chave da API Ninjas
 
-Cole a chave em `js/comum/config.js` (`API_NINJAS_CHAVE`). Como o site é estático, a chave fica visível no código publicado.
+Cole a chave em `js/comum.js` (`API_NINJAS_CHAVE`). Como o site é estático, a chave fica visível no código publicado.
 
 ### Publicar no GitHub Pages
 
@@ -66,39 +60,25 @@ Settings → Pages → Source: *Deploy from a branch* → Branch `main` / pasta 
 ## Como o código está organizado
 
 ```
-index.html, analytics.html, agenda.html ...   uma página HTML para cada tela
+index.html, analytics.html, agenda.html ...   uma página HTML para cada tela (com os dados de exemplo)
 css/style.css                                 todo o visual (índice no começo do arquivo)
 img/                                          logos
-js/comum/                                     funções usadas por várias telas
+js/tema.js                                    tema claro/escuro (carregado no <head>)
+js/comum.js                                   funções usadas por todas as telas
 js/telas/                                     um arquivo para cada tela, com o mesmo nome do HTML
 ```
 
-Arquivos de `js/comum/`, na ordem em que as páginas carregam:
+`js/comum.js` tem: endereços das APIs, login (quem está logado), mensagens de sucesso e erro, confirmação de exclusão, mostrar/ocultar senha e a função `ativarTabela()`, que liga o DataTables numa tabela do HTML.
 
-| Arquivo | O que tem |
-|---|---|
-| `tema.js` | Tema claro/escuro (carregado no `<head>` para a página já abrir com o tema certo) |
-| `config.js` | Chave e endereços das APIs |
-| `datas.js` | Funções para formatar e converter datas |
-| `banco.js` | Dados de exemplo, notificações de exemplo, carregar e salvar no `localStorage` e sessão (quem está logado) |
-| `permissoes.js` | Descrição dos perfis (UNO a PORSCHE) e quem é administrador |
-| `regras.js` | Regras das reservas: situação, reserva duplicada e KM pendente |
-| `interface.js` | Partes comuns das telas: login obrigatório, cabeçalho, mensagens, confirmação de exclusão e DataTables |
-
-Cada arquivo de `js/telas/` segue o mesmo formato:
-
-1. pega o usuário logado (`verificarLogin()`);
-2. funções da tela;
-3. `iniciarTela()`, que preenche a página e liga os botões;
-4. no fim, chama `iniciarTela()` se o usuário puder ver a tela.
-
-O cabeçalho, o menu e o rodapé estão escritos no HTML de cada página. O JavaScript só preenche o nome, o perfil e o número de notificações.
+As listas (carros, usuários, reservas, logs), os gráficos do Analytics e as notificações estão escritos direto no HTML. O JavaScript só cuida do que precisa de interação.
 
 ## O que funciona e o que é simulado
 
-Funciona de verdade: login com mostrar/ocultar senha, menu, mensagens de sucesso e de erro, cadastro de carros, reservas e usuários, lançamento de KM, bloqueio de reserva duplicada e de agendamento com KM pendente, DataTables, API Ninjas, BrasilAPI, modo escuro persistente e layout responsivo.
+O enunciado pede que o sistema **simule** o uso da plataforma, então nada é salvo de verdade (não há servidor nem banco de dados).
 
-É simulado (dados fixos de exemplo): gráficos do Analytics, logs, notificações e envio de e-mail, e a troca de senha (mostra a mensagem de sucesso, mas a senha continua a mesma). Dos perfis, a única regra aplicada é que somente o PORSCHE vê as telas de Usuários e Logs.
+- **Funciona:** login com mostrar/ocultar senha, menu, calendário da agenda (troca de mês e feriados da BrasilAPI), ficha técnica da API Ninjas, DataTables (pesquisa, ordenação e exclusão de linhas), mensagens de sucesso e de erro, modo escuro persistente e layout responsivo.
+- **Simulado:** ao salvar um formulário aparece a mensagem de sucesso, mas o item não entra na lista. Excluir tira a linha só até recarregar a página. Gráficos, logs e notificações são exemplos fixos. Os perfis aparecem no cadastro e no cabeçalho, mas todos os usuários veem todas as telas.
+- **Fica salvo no navegador (`localStorage`):** só quem está logado e o tema escolhido.
 
 ## Requisitos funcionais (documento de projeto)
 
