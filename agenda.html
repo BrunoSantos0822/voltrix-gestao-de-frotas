@@ -9,18 +9,45 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/datatables.net-bs5@2.1.8/css/dataTables.bootstrap5.min.css">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/tema.js"></script>
+  <script src="js/comum/tema.js"></script>
 </head>
 <body>
-  <div class="app">
-    <header id="cabecalho"></header>
-    <aside id="menu"></aside>
+  <div class="estrutura">
+    <header id="cabecalho">
+      <a href="analytics.html" class="logo-cabecalho" title="Página inicial">
+        <img src="img/logo-cliente-unisenai.png" alt="Logo do cliente: UniSENAI">
+      </a>
+      <p class="titulo-sistema mb-0">SISTEMA DE CONTROLE DE FROTA</p>
+      <div class="caixa-usuario">
+        <span class="avatar"><i class="bi bi-person-fill"></i></span>
+        <span class="d-flex flex-column lh-sm">
+          <strong id="nome-usuario"></strong>
+          <small class="text-body-secondary" id="perfil-usuario"></small>
+        </span>
+        <a href="notificacoes.html" class="sino position-relative" aria-label="Notificações">
+          <i class="bi bi-bell-fill"></i>
+          <span id="contador-notificacoes" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none"></span>
+        </a>
+      </div>
+    </header>
+    <aside id="menu">
+      <nav aria-label="Menu principal">
+        <ul class="menu-lista">
+          <li><a href="analytics.html"><i class="bi bi-bar-chart-line"></i>Analytics</a></li>
+          <li><a href="agenda.html" class="ativo" aria-current="page"><i class="bi bi-calendar3"></i>Agenda</a></li>
+          <li><a href="carros.html"><i class="bi bi-car-front"></i>Carros</a></li>
+          <li><a href="configuracoes.html"><i class="bi bi-gear"></i>Configurações</a></li>
+          <li><a href="notificacoes.html"><i class="bi bi-bell"></i>Notificações</a></li>
+        </ul>
+      </nav>
+      <img src="img/logo-voltrix.png" alt="Voltrix – Gestão de Frotas" class="logo-menu">
+    </aside>
 
     <main id="conteudo">
       <h1 class="visually-hidden">Agenda</h1>
       <div class="barra-ferramentas">
         <a href="agendar.html" class="btn btn-primary"><i class="bi bi-calendar-plus me-1"></i>Agendar Carro</a>
-        <a href="km.html" class="btn btn-outline-primary"><i class="bi bi-speedometer2 me-1"></i>Lançar KM</a>
+        <a href="lancar-km.html" class="btn btn-outline-primary"><i class="bi bi-speedometer2 me-1"></i>Lançar KM</a>
         <select id="modo" class="form-select w-auto" aria-label="Modo de visualização">
           <option value="mensal">Agenda Mensal</option>
           <option value="lista">Lista de reservas</option>
@@ -45,7 +72,7 @@
         <div id="aviso-feriados"></div>
         <div class="calendario" id="calendario"></div>
         <div class="legenda">
-          <span class="cor-agendada" style="--cor: var(--vx-azul-escuro)">Agendada</span>
+          <span style="--cor: var(--vx-cor-agendada)">Agendada</span>
           <span style="--cor: var(--vx-azul)">Em uso</span>
           <span style="--cor: #198754">Concluída</span>
           <span style="--cor: #dc3545">KM pendente</span>
@@ -71,16 +98,40 @@
       </section>
     </main>
 
-    <footer id="rodape"></footer>
+    <footer id="rodape">Voltrix Gestão de Frotas © 2026</footer>
+  </div>
+
+  <!-- mensagens de sucesso e erro (toasts) -->
+  <div id="area-mensagens" class="toast-container position-fixed top-0 end-0 p-3"></div>
+
+  <!-- janela de confirmação usada antes de excluir -->
+  <div class="modal fade" id="janela-confirmacao" tabindex="-1" aria-labelledby="titulo-confirmacao" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="titulo-confirmacao"><i class="bi bi-trash3 text-danger me-2"></i>Confirmar exclusão</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body" id="texto-confirmacao"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="botao-confirmar-exclusao">Excluir</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/datatables.net@2.1.8/js/dataTables.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/datatables.net-bs5@2.1.8/js/dataTables.bootstrap5.min.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/dados.js"></script>
-  <script src="js/layout.js"></script>
-  <script src="js/agenda.js"></script>
+  <script src="js/comum/config.js"></script>
+  <script src="js/comum/datas.js"></script>
+  <script src="js/comum/banco.js"></script>
+  <script src="js/comum/permissoes.js"></script>
+  <script src="js/comum/regras.js"></script>
+  <script src="js/comum/alertas.js"></script>
+  <script src="js/comum/interface.js"></script>
+  <script src="js/telas/agenda.js"></script>
 </body>
 </html>
