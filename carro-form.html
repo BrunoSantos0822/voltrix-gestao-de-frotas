@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de carro | Voltrix – Gestão de Frotas</title>
+  <link rel="icon" href="img/logo-voltrix.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header id="cabecalho"></header>
+    <aside id="menu"></aside>
+
+    <main id="conteudo">
+      <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="carros.html">Carros</a></li><li class="breadcrumb-item active" aria-current="page" id="migalha">Cadastrar carro</li></ol></nav>
+      <h1 class="h4 text-marca mb-3" id="titulo-form">Cadastrar carro</h1>
+
+      <form id="form-carro" class="painel p-4" novalidate>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label for="nome" class="form-label">Nome</label>
+            <input type="text" id="nome" class="form-control" maxlength="40" required placeholder="Ex.: Corolla">
+            <div class="invalid-feedback">Informe o nome.</div>
+          </div>
+          <div class="col-md-4">
+            <label for="marca" class="form-label">Marca</label>
+            <input type="text" id="marca" class="form-control" maxlength="40" required placeholder="Ex.: Toyota">
+            <div class="invalid-feedback">Informe a marca.</div>
+          </div>
+          <div class="col-md-4">
+            <label for="modelo" class="form-label">Modelo</label>
+            <input type="text" id="modelo" class="form-control" maxlength="40" required placeholder="Ex.: Corolla XEi">
+            <div class="invalid-feedback">Informe o modelo.</div>
+          </div>
+
+          <div class="col-12">
+            <button type="button" class="btn btn-outline-primary btn-sm" id="botao-ficha">
+              <i class="bi bi-cloud-download me-1"></i>Consultar ficha técnica (API Ninjas)
+            </button>
+            <div id="ficha-tecnica" class="mt-2"></div>
+          </div>
+
+          <div class="col-md-3">
+            <label for="ano" class="form-label">Ano de fabricação</label>
+            <input type="number" id="ano" class="form-control" min="1950" required>
+            <div class="invalid-feedback">Informe um ano válido.</div>
+          </div>
+          <div class="col-md-3">
+            <label for="km" class="form-label">KM atual</label>
+            <input type="number" id="km" class="form-control" min="0" required>
+            <div class="invalid-feedback">Informe o KM atual.</div>
+          </div>
+          <div class="col-md-3">
+            <label for="placa" class="form-label">Placa</label>
+            <input type="text" id="placa" class="form-control text-uppercase" maxlength="8" required placeholder="ABC1D23">
+            <div class="invalid-feedback">Informe uma placa válida (ex.: ABC1D23 ou ABC-1234).</div>
+          </div>
+          <div class="col-md-3">
+            <label for="cor" class="form-label">Cor</label>
+            <input type="text" id="cor" class="form-control" maxlength="20" required>
+            <div class="invalid-feedback">Informe a cor.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="seguro" class="form-label">Data de vencimento do seguro</label>
+            <input type="date" id="seguro" class="form-control" required>
+            <div class="invalid-feedback">Informe a data do seguro.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="revisao" class="form-label">Data da última revisão</label>
+            <input type="date" id="revisao" class="form-control" required>
+            <div class="invalid-feedback">Informe a data da última revisão.</div>
+          </div>
+          <div class="col-12">
+            <label for="obs" class="form-label">Observações <span class="text-body-secondary">(opcional)</span></label>
+            <textarea id="obs" class="form-control" rows="2" maxlength="200"></textarea>
+          </div>
+        </div>
+
+        <div id="erro-formulario" class="mt-3"></div>
+
+        <div class="d-flex gap-2 justify-content-end mt-3">
+          <a href="carros.html" class="btn btn-outline-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-primary"><i class="bi bi-check2 me-1"></i>Salvar carro</button>
+        </div>
+      </form>
+    </main>
+
+    <footer id="rodape"></footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/carro-form.js"></script>
+</body>
+</html>

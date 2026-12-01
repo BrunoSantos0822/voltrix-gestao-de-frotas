@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de usuário | Voltrix – Gestão de Frotas</title>
+  <link rel="icon" href="img/logo-voltrix.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header id="cabecalho"></header>
+    <aside id="menu"></aside>
+
+    <main id="conteudo">
+      <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="configuracoes.html">Configurações</a></li><li class="breadcrumb-item"><a href="usuarios.html">Usuários</a></li><li class="breadcrumb-item active" aria-current="page" id="migalha">Cadastrar usuário</li></ol></nav>
+      <h1 class="h4 text-marca mb-3" id="titulo-form">Cadastrar usuário</h1>
+
+      <form id="form-usuario" class="painel p-4" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="nome" class="form-label">Nome</label>
+            <input type="text" id="nome" class="form-control" maxlength="60" required>
+            <div class="invalid-feedback">Informe o nome.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="email" class="form-label">E-mail</label>
+            <input type="email" id="email" class="form-control" maxlength="80" required>
+            <div class="invalid-feedback">Informe um e-mail válido.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="login" class="form-label">Usuário (login)</label>
+            <input type="text" id="login" class="form-control" maxlength="30" required>
+            <div class="invalid-feedback">Informe o usuário de acesso.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="senha" class="form-label">Senha</label>
+            <div class="input-group has-validation">
+              <input type="password" id="senha" class="form-control" minlength="6" autocomplete="new-password">
+              <button class="btn btn-outline-secondary" type="button" data-alternar-senha="senha" aria-label="Exibir senha"><i class="bi bi-eye-slash"></i></button>
+            </div>
+            <div class="form-text" id="ajuda-senha">Mínimo de 6 caracteres.</div>
+          </div>
+          <div class="col-12">
+            <label for="perfil" class="form-label">Perfil de permissão</label>
+            <select id="perfil" class="form-select" required></select>
+            <div class="form-text" id="descricao-perfil"></div>
+          </div>
+        </div>
+
+        <div id="erro-formulario" class="mt-3"></div>
+
+        <div class="d-flex gap-2 justify-content-end mt-3">
+          <a href="usuarios.html" class="btn btn-outline-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-primary"><i class="bi bi-check2 me-1"></i>Salvar usuário</button>
+        </div>
+      </form>
+    </main>
+
+    <footer id="rodape"></footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/usuario-form.js"></script>
+</body>
+</html>

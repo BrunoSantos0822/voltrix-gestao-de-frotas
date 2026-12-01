@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda | Voltrix – Gestão de Frotas</title>
+  <link rel="icon" href="img/logo-voltrix.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/datatables.net-bs5@2.1.8/css/dataTables.bootstrap5.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header id="cabecalho"></header>
+    <aside id="menu"></aside>
+
+    <main id="conteudo">
+      <h1 class="visually-hidden">Agenda</h1>
+      <div class="barra-ferramentas">
+        <a href="agendar.html" class="btn btn-primary"><i class="bi bi-calendar-plus me-1"></i>Agendar Carro</a>
+        <a href="km.html" class="btn btn-outline-primary"><i class="bi bi-speedometer2 me-1"></i>Lançar KM</a>
+        <select id="modo" class="form-select w-auto" aria-label="Modo de visualização">
+          <option value="mensal">Agenda Mensal</option>
+          <option value="lista">Lista de reservas</option>
+        </select>
+        <div class="navegacao-mes filtro-mensal">
+          <button type="button" class="btn btn-link p-1" id="mes-anterior" aria-label="Mês anterior"><i class="bi bi-caret-left-fill"></i></button>
+          <span id="titulo-mes"></span>
+          <button type="button" class="btn btn-link p-1" id="mes-seguinte" aria-label="Próximo mês"><i class="bi bi-caret-right-fill"></i></button>
+        </div>
+        <div class="espacador"></div>
+        <div class="input-group w-auto filtro-mensal">
+          <select id="pesquisa-campo" class="form-select" aria-label="Pesquisar por">
+            <option value="carro">Pesquisa por: Carro</option>
+            <option value="usuario">Pesquisa por: Usuário</option>
+            <option value="destino">Pesquisa por: Destino</option>
+          </select>
+          <input type="search" id="pesquisa-texto" class="form-control" placeholder="Digite aqui" aria-label="Texto da pesquisa">
+        </div>
+      </div>
+
+      <section class="painel p-3 mb-3" id="painel-mensal">
+        <div id="aviso-feriados"></div>
+        <div class="calendario" id="calendario"></div>
+        <div class="legenda">
+          <span class="cor-agendada" style="--cor: var(--vx-azul-escuro)">Agendada</span>
+          <span style="--cor: var(--vx-azul)">Em uso</span>
+          <span style="--cor: #198754">Concluída</span>
+          <span style="--cor: #dc3545">KM pendente</span>
+          <span style="--cor: #f4c542">Feriado nacional (BrasilAPI)</span>
+          <span class="ms-auto">Clique em um dia livre para agendar</span>
+        </div>
+      </section>
+
+      <section class="painel p-3 mb-3 d-none" id="painel-lista">
+        <div class="table-responsive">
+          <table id="tabela-reservas" class="table table-striped table-hover align-middle w-100">
+            <thead>
+              <tr><th>Saída</th><th>Retorno</th><th>Carro</th><th>Usuário</th><th>Destino</th><th>Situação</th><th>Ações</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="painel p-3">
+        <h2 class="h6 mb-3">Carros em uso hoje</h2>
+        <div id="em-uso" class="d-flex flex-column gap-2"></div>
+      </section>
+    </main>
+
+    <footer id="rodape"></footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/datatables.net@2.1.8/js/dataTables.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/datatables.net-bs5@2.1.8/js/dataTables.bootstrap5.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/agenda.js"></script>
+</body>
+</html>

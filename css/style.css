@@ -1,0 +1,465 @@
+/* ==========================================================
+   Voltrix – Gestão de Frotas
+   Cores da identidade visual (logo): azul escuro e azul vivo
+   ========================================================== */
+
+:root {
+  --vx-azul-escuro: #011336;
+  --vx-azul: #008ef6;
+  --vx-azul-medio: #1666d8;
+  --vx-fundo: #f3f6fb;
+  --vx-superficie: #ffffff;
+  --vx-borda: #d5dde8;
+  --vx-texto-suave: #5b6b82;
+  --vx-menu-ativo-fundo: #e6f3ff;
+}
+
+[data-bs-theme="dark"] {
+  --vx-fundo: #050c1d;
+  --vx-superficie: #0d1a33;
+  --vx-borda: #23365a;
+  --vx-texto-suave: #9fb0c9;
+  --vx-menu-ativo-fundo: #10305e;
+  --bs-body-bg: #050c1d;
+  --bs-body-color: #e3e9f3;
+  --bs-tertiary-bg: #0d1a33;
+}
+
+body {
+  background: var(--vx-fundo);
+  color: var(--bs-body-color);
+}
+
+/* Botões principais na cor da marca */
+.btn-primary {
+  --bs-btn-bg: var(--vx-azul-escuro);
+  --bs-btn-border-color: var(--vx-azul-escuro);
+  --bs-btn-hover-bg: var(--vx-azul-medio);
+  --bs-btn-hover-border-color: var(--vx-azul-medio);
+  --bs-btn-active-bg: var(--vx-azul);
+  --bs-btn-active-border-color: var(--vx-azul);
+}
+
+[data-bs-theme="dark"] .btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-bg: var(--vx-azul-medio);
+  --bs-btn-border-color: var(--vx-azul-medio);
+  --bs-btn-hover-bg: var(--vx-azul);
+  --bs-btn-hover-border-color: var(--vx-azul);
+}
+
+a { color: var(--vx-azul-medio); }
+[data-bs-theme="dark"] a:not(.btn):not(.opcao-config) { color: #4fb2ff; }
+
+.text-marca { color: var(--vx-azul-escuro); }
+[data-bs-theme="dark"] .text-marca { color: #4fb2ff; }
+
+/* ---------- Estrutura (CSS Grid): cabeçalho, menu, conteúdo e rodapé ---------- */
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "cabecalho cabecalho"
+    "menu      conteudo"
+    "menu      rodape";
+  gap: 1rem;
+  padding: 1rem;
+}
+
+#cabecalho { grid-area: cabecalho; }
+#menu { grid-area: menu; }
+#conteudo { grid-area: conteudo; min-width: 0; }
+#rodape { grid-area: rodape; }
+
+.painel {
+  background: var(--vx-superficie);
+  border: 1px solid var(--vx-borda);
+  border-radius: .75rem;
+}
+
+/* Cabeçalho */
+#cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.logo-cabecalho img {
+  height: 56px;
+  width: auto;
+  display: block;
+}
+
+/* No tema escuro a logo ganha um fundo claro para manter o azul escuro legível */
+[data-bs-theme="dark"] .logo-cabecalho img,
+[data-bs-theme="dark"] .logo-login {
+  background: #ffffff;
+  border-radius: .5rem;
+  padding: .25rem .5rem;
+}
+
+.titulo-sistema {
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--vx-azul-escuro);
+  text-align: center;
+}
+
+[data-bs-theme="dark"] .titulo-sistema { color: #e3e9f3; }
+
+.caixa-usuario {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .5rem 1rem;
+  background: var(--vx-superficie);
+  border: 1px solid var(--vx-borda);
+  border-radius: .75rem;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--vx-menu-ativo-fundo);
+  color: var(--vx-azul-medio);
+  font-size: 1.25rem;
+}
+
+.sino {
+  color: var(--vx-azul-escuro);
+  font-size: 1.25rem;
+  margin-left: .5rem;
+}
+
+[data-bs-theme="dark"] .sino { color: #e3e9f3; }
+
+/* Menu lateral */
+#menu {
+  background: var(--vx-superficie);
+  border: 1px solid var(--vx-borda);
+  border-radius: .75rem;
+  padding: 1.5rem 1rem;
+}
+
+.menu-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.menu-lista a {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .6rem .9rem;
+  border-left: 3px solid var(--vx-azul-escuro);
+  color: var(--bs-body-color);
+  text-decoration: none;
+  border-radius: 0 .5rem .5rem 0;
+}
+
+[data-bs-theme="dark"] .menu-lista a { border-left-color: var(--vx-borda); }
+
+.menu-lista a:hover { background: var(--vx-menu-ativo-fundo); }
+
+.menu-lista a.ativo {
+  color: var(--vx-azul);
+  border-left-color: var(--vx-azul);
+  background: var(--vx-menu-ativo-fundo);
+  font-weight: 600;
+}
+
+/* Rodapé */
+#rodape {
+  text-align: center;
+  color: var(--vx-texto-suave);
+  padding: .75rem;
+  background: var(--vx-superficie);
+  border: 1px solid var(--vx-borda);
+  border-radius: .75rem;
+  font-size: .9rem;
+}
+
+/* ---------- Barra de ferramentas (Flexbox) ---------- */
+
+.barra-ferramentas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+
+.barra-ferramentas .espacador { flex: 1; }
+
+.navegacao-mes {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 600;
+  min-width: 190px;
+  justify-content: center;
+}
+
+/* ---------- Agenda (calendário com CSS Grid) ---------- */
+
+.calendario {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border: 1px solid var(--vx-borda);
+  border-radius: .5rem;
+  overflow: hidden;
+}
+
+.calendario .dia-semana {
+  background: var(--vx-menu-ativo-fundo);
+  text-align: center;
+  font-weight: 600;
+  padding: .5rem 0;
+  border-bottom: 1px solid var(--vx-borda);
+  font-size: .9rem;
+}
+
+.calendario .dia {
+  min-height: 96px;
+  padding: .35rem;
+  border-right: 1px solid var(--vx-borda);
+  border-bottom: 1px solid var(--vx-borda);
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  font-size: .8rem;
+  cursor: pointer;
+  background: var(--vx-superficie);
+}
+
+.calendario .dia:hover { background: var(--vx-menu-ativo-fundo); }
+.calendario .dia:nth-child(7n) { border-right: 0; }
+.calendario .dia.fora-do-mes { background: transparent; cursor: default; }
+.calendario .dia.hoje .numero { background: var(--vx-azul); color: #fff; }
+
+.calendario .numero {
+  align-self: flex-end;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+
+.evento {
+  border-radius: .3rem;
+  padding: .1rem .35rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--vx-azul-escuro);
+  color: #fff;
+}
+
+[data-bs-theme="dark"] .evento { background: #3a5a92; }
+[data-bs-theme="dark"] .legenda .cor-agendada { --cor: #3a5a92 !important; }
+
+.evento.feriado { background: #f4c542; color: #3d2c00; }
+.evento.concluida { background: #198754; }
+.evento.pendente { background: #dc3545; }
+.evento.em-uso { background: var(--vx-azul); }
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: .85rem;
+  color: var(--vx-texto-suave);
+  margin-top: .75rem;
+}
+
+.legenda span::before {
+  content: "";
+  display: inline-block;
+  width: .8rem;
+  height: .8rem;
+  border-radius: .2rem;
+  margin-right: .35rem;
+  vertical-align: middle;
+  background: var(--cor);
+}
+
+.cartao-reserva {
+  border: 1px solid var(--vx-borda);
+  border-left: 4px solid var(--vx-azul);
+  border-radius: .5rem;
+  padding: .75rem 1rem;
+  background: var(--vx-superficie);
+}
+
+/* ---------- Analytics (Grid + gráficos simples em CSS/SVG) ---------- */
+
+.grade-graficos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.grafico-barras {
+  display: flex;
+  align-items: flex-end;
+  gap: .4rem;
+  height: 220px;
+  padding-top: 1.25rem;
+  border-bottom: 2px solid var(--vx-borda);
+}
+
+.grafico-barras .coluna {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  min-width: 0;
+}
+
+.grafico-barras .barra {
+  width: 100%;
+  max-width: 48px;
+  background: linear-gradient(180deg, var(--vx-azul), var(--vx-azul-escuro));
+  border-radius: .35rem .35rem 0 0;
+  min-height: 2px;
+}
+
+[data-bs-theme="dark"] .grafico-barras .barra { background: linear-gradient(180deg, #4fb2ff, var(--vx-azul-medio)); }
+
+.grafico-barras .valor { font-size: .75rem; font-weight: 600; }
+
+.rotulos-eixo {
+  display: flex;
+  gap: .4rem;
+  font-size: .75rem;
+  color: var(--vx-texto-suave);
+  margin-top: .35rem;
+}
+
+.rotulos-eixo span {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grafico-linha svg { width: 100%; height: 220px; overflow: visible; }
+.grafico-linha .linha { fill: none; stroke: var(--vx-azul); stroke-width: 3; }
+.grafico-linha .area { fill: var(--vx-azul); opacity: .12; }
+.grafico-linha .ponto { fill: var(--vx-azul-escuro); stroke: #fff; stroke-width: 2; }
+[data-bs-theme="dark"] .grafico-linha .ponto { fill: #4fb2ff; stroke: var(--vx-superficie); }
+.grafico-linha .eixo { stroke: var(--vx-borda); stroke-width: 2; }
+.grafico-linha text { fill: var(--vx-texto-suave); font-size: 11px; }
+
+/* ---------- Configurações (botões arredondados do protótipo) ---------- */
+
+.opcoes-config {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  max-width: 360px;
+}
+
+.opcao-config {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .55rem 1rem;
+  border: 1px solid var(--vx-borda);
+  border-radius: 2rem;
+  background: var(--vx-superficie);
+  color: var(--bs-body-color);
+  text-decoration: none;
+  text-align: left;
+  width: 100%;
+}
+
+.opcao-config:hover { background: var(--vx-menu-ativo-fundo); color: var(--bs-body-color); }
+.opcao-config .form-switch { margin-left: auto; margin-bottom: 0; }
+
+/* ---------- Login ---------- */
+
+.pagina-login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.pagina-login .cartao-login {
+  width: 100%;
+  max-width: 420px;
+  place-self: center;
+  padding: 2.5rem 2rem;
+}
+
+.logo-login { max-width: 220px; width: 100%; height: auto; align-self: flex-start; }
+
+.pagina-login #rodape { grid-area: auto; }
+
+/* ---------- Notificações ---------- */
+
+.lista-notificacoes .item {
+  display: flex;
+  gap: .75rem;
+  align-items: flex-start;
+  padding: .85rem 1rem;
+  border-bottom: 1px solid var(--vx-borda);
+}
+
+.lista-notificacoes .item:last-child { border-bottom: 0; }
+.lista-notificacoes .item.nao-lida { background: var(--vx-menu-ativo-fundo); }
+.lista-notificacoes .icone { font-size: 1.35rem; }
+
+/* DataTables dentro do painel */
+table.dataTable { width: 100% !important; }
+
+/* ---------- Responsivo (mobile) ---------- */
+
+@media (max-width: 991.98px) {
+  .grade-graficos { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 767.98px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "cabecalho"
+      "menu"
+      "conteudo"
+      "rodape";
+    padding: .75rem;
+  }
+
+  #cabecalho { flex-wrap: wrap; }
+  .titulo-sistema { order: 3; width: 100%; font-size: .85rem; }
+  .logo-cabecalho img { height: 40px; }
+  .caixa-usuario { padding: .35rem .75rem; }
+
+  #menu { padding: .5rem; }
+  .menu-lista { flex-direction: row; overflow-x: auto; gap: .25rem; }
+  .menu-lista a { border-left: 0; border-bottom: 3px solid transparent; border-radius: .5rem .5rem 0 0; white-space: nowrap; padding: .5rem .7rem; }
+  .menu-lista a.ativo { border-bottom-color: var(--vx-azul); }
+
+  .calendario .dia { min-height: 64px; font-size: .65rem; padding: .2rem; }
+  .calendario .dia-semana { font-size: .7rem; }
+  .evento { padding: 0 .2rem; }
+}
