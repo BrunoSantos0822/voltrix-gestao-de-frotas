@@ -4,6 +4,10 @@ Controle de frota - Sistema de uma consultoria de TI em que os consultores usam 
 
 Trabalho final (MVP) da disciplina de Desenvolvimento Web – ADS.
 
+## Documentação
+
+Documento de projeto de interface, requisitos, protótipos e apresentação: [pasta `docs/`](docs/).
+
 ## Tecnologias
 
 - HTML, CSS e JavaScript puros
