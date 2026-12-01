@@ -35,7 +35,7 @@ Para recomeçar com os dados de demonstração, limpe os dados do site no navega
 
 ### Chave da API Ninjas
 
-Cole a chave em `js/config.js` (`API_NINJAS_KEY`). Como o site é estático, a chave fica visível no código publicado.
+Cole a chave em `js/comum/config.js` (`API_NINJAS_CHAVE`). Como o site é estático, a chave fica visível no código publicado.
 
 ### Publicar no GitHub Pages
 
@@ -49,15 +49,47 @@ Settings → Pages → Source: *Deploy from a branch* → Branch `main` / pasta 
 | Analytics | `analytics.html` |
 | Agenda (calendário mensal, lista de reservas, carros em uso) | `agenda.html` |
 | Agendar carro | `agendar.html` |
-| Lançar / editar KM | `km.html` |
+| Lançar / editar KM | `lancar-km.html` |
 | Carros | `carros.html` |
-| Cadastro / edição de carro | `carro-form.html` |
+| Cadastro / edição de carro | `carro-cadastro.html` |
 | Notificações | `notificacoes.html` |
 | Configurações (tema escuro persistente, sair) | `configuracoes.html` |
 | Alterar senha | `alterar-senha.html` |
 | Usuários | `usuarios.html` |
-| Cadastro / edição de usuário | `usuario-form.html` |
+| Cadastro / edição de usuário | `usuario-cadastro.html` |
 | Logs do sistema | `logs.html` |
+
+## Como o código está organizado
+
+```
+index.html, analytics.html, agenda.html ...   uma página HTML para cada tela
+css/style.css                                 todo o visual (índice no começo do arquivo)
+img/                                          logos
+js/comum/                                     funções usadas por várias telas
+js/telas/                                     um arquivo para cada tela, com o mesmo nome do HTML
+```
+
+Arquivos de `js/comum/`, na ordem em que as páginas carregam:
+
+| Arquivo | O que tem |
+|---|---|
+| `tema.js` | Tema claro/escuro (carregado no `<head>` para a página já abrir com o tema certo) |
+| `config.js` | Chave e endereços das APIs |
+| `datas.js` | Funções para formatar e converter datas |
+| `banco.js` | Dados de demonstração, leitura e gravação no `localStorage`, sessão e logs |
+| `permissoes.js` | Perfis (UNO a PORSCHE) e o que cada um pode fazer |
+| `regras.js` | Regras das reservas: situação, reserva duplicada e KM pendente |
+| `alertas.js` | Notificações e alertas (reserva próxima, KM pendente, seguro e revisão) |
+| `interface.js` | Partes comuns das telas: login obrigatório, cabeçalho, mensagens, confirmação de exclusão e DataTables |
+
+Cada arquivo de `js/telas/` segue o mesmo formato:
+
+1. pega o usuário logado (`verificarLogin()`);
+2. funções da tela;
+3. `iniciarTela()`, que preenche a página e liga os botões;
+4. no fim, chama `iniciarTela()` se o usuário puder ver a tela.
+
+O cabeçalho, o menu e o rodapé estão escritos no HTML de cada página. O JavaScript só preenche o nome, o perfil e o número de notificações.
 
 ## Requisitos funcionais atendidos
 
