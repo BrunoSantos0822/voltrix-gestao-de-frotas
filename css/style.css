@@ -74,7 +74,7 @@ table.dataTable { width: 100% !important; }
   grid-template-areas:
     "cabecalho cabecalho"
     "menu      conteudo"
-    "menu      rodape";
+    "logo      rodape";
   gap: 1rem;
   padding: 1rem;
 }
@@ -83,6 +83,7 @@ table.dataTable { width: 100% !important; }
 #menu { grid-area: menu; }
 #conteudo { grid-area: conteudo; min-width: 0; }
 #rodape { grid-area: rodape; }
+#logo-empresa { grid-area: logo; }
 
 /* Cabeçalho */
 #cabecalho {
@@ -132,10 +133,8 @@ table.dataTable { width: 100% !important; }
   margin-left: .5rem;
 }
 
-/* Menu lateral, com a logo da Voltrix no fim (como no protótipo) */
+/* Menu lateral */
 #menu {
-  display: flex;
-  flex-direction: column;
   background: var(--vx-superficie);
   border: 1px solid var(--vx-borda);
   border-radius: .75rem;
@@ -171,11 +170,16 @@ table.dataTable { width: 100% !important; }
   font-weight: 600;
 }
 
-.logo-menu {
-  margin-top: auto;
-  width: 100%;
-  height: auto;
-  padding-top: 1.5rem;
+/* Logo da Voltrix abaixo do menu, ao lado do rodapé (como no protótipo) */
+#logo-empresa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#logo-empresa img {
+  max-width: 100%;
+  max-height: 56px;
 }
 
 /* Rodapé */
@@ -448,7 +452,7 @@ table.dataTable { width: 100% !important; }
 
 /* as logos ganham um fundo branco para o azul escuro continuar legível */
 [data-bs-theme="dark"] .logo-cabecalho img,
-[data-bs-theme="dark"] .logo-menu,
+[data-bs-theme="dark"] #logo-empresa img,
 [data-bs-theme="dark"] .logo-login {
   background: #ffffff;
   border-radius: .5rem;
@@ -472,6 +476,7 @@ table.dataTable { width: 100% !important; }
       "cabecalho"
       "menu"
       "conteudo"
+      "logo"
       "rodape";
     padding: .75rem;
   }
@@ -479,7 +484,7 @@ table.dataTable { width: 100% !important; }
   #cabecalho { flex-wrap: wrap; }
   .titulo-sistema { order: 3; width: 100%; font-size: .85rem; }
   .logo-cabecalho img { height: 32px; }
-  .logo-menu { display: none; }
+  #logo-empresa img { max-height: 40px; }
   .caixa-usuario { padding: .35rem .75rem; }
 
   #menu { padding: .5rem; }
