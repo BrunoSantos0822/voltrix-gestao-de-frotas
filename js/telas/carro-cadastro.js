@@ -3,7 +3,6 @@
 const usuarioLogado = verificarLogin();
 
 const CAMPOS_DO_CARRO = ['nome', 'marca', 'modelo', 'ano', 'km', 'placa', 'cor', 'seguro', 'revisao', 'observacao'];
-const PLACA_VALIDA = /^[A-Z]{3}-?\d[A-Z0-9]\d{2}$/; // ABC-1234 ou ABC1D23 (Mercosul)
 
 let carroEmEdicao = null;
 
@@ -107,38 +106,14 @@ function preencherFormulario(carro) {
   }
 }
 
-function placaJaCadastrada(placa) {
-  const placaSemTraco = placa.replace('-', '');
-  for (const carro of banco.carros) {
-    const outroCarro = !carroEmEdicao || carro.id !== carroEmEdicao.id;
-    if (outroCarro && carro.placa.replace('-', '') === placaSemTraco) {
-      return true;
-    }
-  }
-  return false;
-}
-
 function salvarCarro(evento) {
   evento.preventDefault();
   limparErroNoFormulario();
-
-  const campoPlaca = document.getElementById('placa');
-  campoPlaca.value = campoPlaca.value.trim().toUpperCase();
-  if (PLACA_VALIDA.test(campoPlaca.value)) {
-    campoPlaca.setCustomValidity('');
-  } else {
-    campoPlaca.setCustomValidity('Placa inválida');
-  }
 
   const formulario = document.getElementById('form-carro');
   formulario.classList.add('was-validated');
   if (!formulario.checkValidity()) {
     mostrarErroNoFormulario('Verifique os campos destacados.');
-    return;
-  }
-
-  if (placaJaCadastrada(campoPlaca.value)) {
-    mostrarErroNoFormulario(`Já existe um carro cadastrado com a placa ${campoPlaca.value}.`);
     return;
   }
 
@@ -152,21 +127,15 @@ function salvarCarro(evento) {
   }
   carro.ano = Number(carro.ano);
   carro.km = Number(carro.km);
+  carro.placa = carro.placa.toUpperCase();
   salvarBanco();
 
-  if (carroEmEdicao) {
-    registrarLog('EDITAR', 'Carro', `${carro.nome} (${carro.placa})`);
-  } else {
-    registrarLog('CRIAR', 'Carro', `${carro.nome} (${carro.placa})`);
-  }
   guardarMensagemParaProximaPagina(`Carro ${carro.nome} salvo com sucesso!`);
   window.location.href = 'carros.html';
 }
 
 function iniciarTela() {
   preencherCabecalho(usuarioLogado);
-  document.getElementById('ano').max = new Date().getFullYear() + 1;
-
   const idDoCarro = new URLSearchParams(window.location.search).get('id');
   if (idDoCarro) {
     carroEmEdicao = buscarPorId('carros', idDoCarro);
@@ -177,6 +146,6 @@ function iniciarTela() {
   document.getElementById('form-carro').addEventListener('submit', salvarCarro);
 }
 
-if (usuarioLogado && verificarPermissao(podeGerenciarCarros(usuarioLogado))) {
+if (usuarioLogado) {
   iniciarTela();
 }

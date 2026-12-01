@@ -20,7 +20,7 @@ function iniciarTela() {
   document.getElementById('alternar-tema').checked = buscarTemaSalvo() === 'dark';
 
   // Cadastrar usuários e logs aparecem só para o PORSCHE
-  if (!podeGerenciarUsuarios(usuarioLogado)) {
+  if (!ehAdministrador(usuarioLogado)) {
     for (const opcao of document.querySelectorAll('.somente-master')) {
       opcao.classList.add('d-none');
     }

@@ -1,4 +1,5 @@
-// Tela de alterar a senha do usuário logado
+// Tela de alterar senha. É uma simulação: confere os campos e mostra a
+// mensagem de sucesso, mas a senha de acesso continua a mesma.
 
 const usuarioLogado = verificarLogin();
 
@@ -14,10 +15,6 @@ function salvarNovaSenha(evento) {
     mostrarErroNoFormulario('Preencha todos os campos.');
     return;
   }
-  if (senhaAtual !== usuarioLogado.senha) {
-    mostrarErroNoFormulario('A senha atual está incorreta.');
-    return;
-  }
   if (novaSenha.length < 6) {
     mostrarErroNoFormulario('A nova senha deve ter no mínimo 6 caracteres.');
     return;
@@ -27,9 +24,6 @@ function salvarNovaSenha(evento) {
     return;
   }
 
-  usuarioLogado.senha = novaSenha;
-  salvarBanco();
-  registrarLog('EDITAR', 'Usuário', 'Alterou a própria senha');
   guardarMensagemParaProximaPagina('Senha alterada com sucesso!');
   window.location.href = 'configuracoes.html';
 }

@@ -1,4 +1,4 @@
-// Tela de notificações: alertas do momento e histórico
+// Tela de notificações: as não lidas aparecem em "Alertas" e as lidas no "Histórico"
 
 const usuarioLogado = verificarLogin();
 
@@ -12,14 +12,10 @@ const ICONES_DAS_NOTIFICACOES = {
   revisao: 'bi-tools text-warning'
 };
 
-function montarNotificacao(notificacao, naoLida) {
+function montarNotificacao(notificacao) {
   let classe = 'item';
-  if (naoLida) {
+  if (!notificacao.lida) {
     classe += ' nao-lida';
-  }
-  let data = '';
-  if (notificacao.data) {
-    data = formatarDataHora(notificacao.data) + ' · ';
   }
   let link = '';
   if (notificacao.link) {
@@ -31,7 +27,7 @@ function montarNotificacao(notificacao, naoLida) {
       <i class="bi icone ${ICONES_DAS_NOTIFICACOES[notificacao.tipo]}"></i>
       <div class="flex-grow-1">
         <div>${escaparHtml(notificacao.texto)}</div>
-        <small class="text-body-secondary">${data}<i class="bi bi-envelope"></i> e-mail enviado para ${escaparHtml(usuarioLogado.email)}</small>
+        <small class="text-body-secondary">${formatarDataHora(notificacao.data)} · <i class="bi bi-envelope"></i> e-mail enviado para ${escaparHtml(usuarioLogado.email)}</small>
         ${link}
       </div>
     </div>`;
@@ -39,29 +35,30 @@ function montarNotificacao(notificacao, naoLida) {
 
 function desenharNotificacoes() {
   let alertas = '';
-  for (const alerta of alertasDoUsuario(usuarioLogado)) {
-    alertas += montarNotificacao(alerta, true);
-  }
-  if (alertas === '') {
-    alertas = '<p class="text-body-secondary px-3 pb-3 mb-0">Nenhum alerta no momento.</p>';
-  }
-  document.getElementById('lista-alertas').innerHTML = alertas;
-
   let historico = '';
   for (const notificacao of notificacoesDoUsuario(usuarioLogado)) {
-    historico += montarNotificacao(notificacao, !notificacao.lida);
+    if (notificacao.lida) {
+      historico += montarNotificacao(notificacao);
+    } else {
+      alertas += montarNotificacao(notificacao);
+    }
+  }
+
+  if (alertas === '') {
+    alertas = '<p class="text-body-secondary px-3 pb-3 mb-0">Nenhum alerta no momento.</p>';
   }
   if (historico === '') {
     historico = '<p class="text-body-secondary px-3 pb-3 mb-0">Nenhuma notificação ainda.</p>';
   }
+  document.getElementById('lista-alertas').innerHTML = alertas;
   document.getElementById('lista-historico').innerHTML = historico;
 }
 
+// As notificações são de exemplo: marcar como lidas vale só até sair da tela
 function marcarTodasComoLidas() {
   for (const notificacao of notificacoesDoUsuario(usuarioLogado)) {
     notificacao.lida = true;
   }
-  salvarBanco();
   desenharNotificacoes();
   preencherCabecalho(usuarioLogado);
   mostrarMensagem('Notificações marcadas como lidas.');

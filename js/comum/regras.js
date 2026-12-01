@@ -1,9 +1,10 @@
-// Regras das reservas: situação, KM pendente, duplicidade
+// Regras das reservas: situação, KM pendente e reserva duplicada
 
 function reservaJaComecou(reserva) {
   return textoParaData(reserva.inicio) <= new Date();
 }
 
+// Reserva que já terminou e ainda não teve o KM lançado
 function temKmPendente(reserva) {
   const jaTerminou = textoParaData(reserva.fim) < new Date();
   return jaTerminou && reserva.kmFinal === null;
@@ -26,28 +27,20 @@ function descreverReserva(reserva) {
   return `${nomeDoCarro(reserva.carroId)} em ${formatarDataHora(reserva.inicio)}`;
 }
 
-function periodosSeCruzam(inicioA, fimA, inicioB, fimB) {
-  return inicioA < fimB && inicioB < fimA;
-}
-
 // Retorna a mensagem de erro, ou vazio se a reserva puder ser salva
 function validarReserva(novaReserva) {
   const inicio = textoParaData(novaReserva.inicio);
   const fim = textoParaData(novaReserva.fim);
 
-  if (!inicio || !fim) {
-    return 'Informe a data e hora de saída e de retorno.';
-  }
-  if (inicio < new Date()) {
-    return 'A data de saída não pode estar no passado.';
-  }
   if (fim <= inicio) {
     return 'O retorno deve ser depois da saída.';
   }
 
   for (const reserva of banco.reservas) {
+    // mesmo carro com períodos que se cruzam
     const mesmoCarro = reserva.carroId === novaReserva.carroId;
-    if (mesmoCarro && periodosSeCruzam(inicio, fim, textoParaData(reserva.inicio), textoParaData(reserva.fim))) {
+    const periodoSeCruza = inicio < textoParaData(reserva.fim) && textoParaData(reserva.inicio) < fim;
+    if (mesmoCarro && periodoSeCruza) {
       return `Este carro já está reservado nesse período (${formatarDataHora(reserva.inicio)} a ${formatarDataHora(reserva.fim)} – ${nomeDoUsuario(reserva.usuarioId)}).`;
     }
   }

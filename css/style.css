@@ -471,7 +471,7 @@ table.dataTable { width: 100% !important; }
 /* ---------- 11. Celular (telas pequenas) ---------- */
 
 @media (max-width: 991.98px) {
-  .grade-graficos { grid-template-columns: 1fr; }
+  .grade-graficos { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 767.98px) {
@@ -500,4 +500,5 @@ table.dataTable { width: 100% !important; }
   .calendario .dia { min-height: 64px; font-size: .65rem; padding: .2rem; }
   .calendario .dia-semana { font-size: .7rem; }
   .evento { padding: 0 .2rem; }
+  .grafico-barras .valor { font-size: .6rem; }
 }
