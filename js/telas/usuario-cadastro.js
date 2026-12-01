@@ -1,30 +1,4 @@
-// Tela de cadastro e edição de usuário (somente perfil PORSCHE)
-
-const usuarioLogado = verificarLogin();
-let usuarioEmEdicao = null;
-
-function preencherPerfis() {
-  let opcoes = '';
-  for (const perfil in PERFIS) {
-    opcoes += `<option value="${perfil}">${perfil}</option>`;
-  }
-  document.getElementById('perfil').innerHTML = opcoes;
-}
-
-function mostrarDescricaoDoPerfil() {
-  const perfil = document.getElementById('perfil').value;
-  document.getElementById('descricao-perfil').textContent = PERFIS[perfil];
-}
-
-function preencherFormulario(usuario) {
-  document.getElementById('titulo-form').textContent = 'Editar usuário';
-  document.getElementById('migalha').textContent = 'Editar usuário';
-  document.getElementById('nome').value = usuario.nome;
-  document.getElementById('email').value = usuario.email;
-  document.getElementById('login').value = usuario.login;
-  document.getElementById('perfil').value = usuario.perfil;
-  document.getElementById('ajuda-senha').textContent = 'Deixe em branco para manter a senha atual.';
-}
+// Tela de cadastro de usuário (simulação: confere os campos e mostra a mensagem de sucesso)
 
 function salvarUsuario(evento) {
   evento.preventDefault();
@@ -37,45 +11,8 @@ function salvarUsuario(evento) {
     return;
   }
 
-  const senha = document.getElementById('senha').value;
-
-  let usuario = usuarioEmEdicao;
-  if (!usuario) {
-    usuario = { id: gerarNovoId('usuarios') };
-    banco.usuarios.push(usuario);
-  }
-  usuario.nome = document.getElementById('nome').value.trim();
-  usuario.email = document.getElementById('email').value.trim();
-  usuario.login = document.getElementById('login').value.trim().toLowerCase();
-  usuario.perfil = document.getElementById('perfil').value;
-  if (senha !== '') {
-    usuario.senha = senha;
-  }
-  salvarBanco();
-
-  guardarMensagemParaProximaPagina(`Usuário ${usuario.nome} salvo com sucesso!`);
+  guardarMensagemParaProximaPagina('Usuário salvo com sucesso!');
   window.location.href = 'usuarios.html';
 }
 
-function iniciarTela() {
-  preencherCabecalho(usuarioLogado);
-  ativarBotoesDeSenha();
-  preencherPerfis();
-
-  const idDoUsuario = new URLSearchParams(window.location.search).get('id');
-  if (idDoUsuario) {
-    usuarioEmEdicao = buscarPorId('usuarios', idDoUsuario);
-    preencherFormulario(usuarioEmEdicao);
-  } else {
-    document.getElementById('perfil').value = 'UNO';
-    document.getElementById('senha').required = true; // no cadastro novo a senha é obrigatória
-  }
-  mostrarDescricaoDoPerfil();
-
-  document.getElementById('perfil').addEventListener('change', mostrarDescricaoDoPerfil);
-  document.getElementById('form-usuario').addEventListener('submit', salvarUsuario);
-}
-
-if (usuarioLogado && verificarPermissao(ehAdministrador(usuarioLogado))) {
-  iniciarTela();
-}
+document.getElementById('form-usuario').addEventListener('submit', salvarUsuario);

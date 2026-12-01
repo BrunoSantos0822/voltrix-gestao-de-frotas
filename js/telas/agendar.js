@@ -1,35 +1,10 @@
-// Tela de agendar carro
+// Tela de agendar carro (simulação: confere os campos e mostra a mensagem de sucesso)
 
-const usuarioLogado = verificarLogin();
-
-function preencherCarros() {
-  let opcoes = '<option value="">Selecione...</option>';
-  for (const carro of banco.carros) {
-    opcoes += `<option value="${carro.id}">${escaparHtml(carro.nome)} – ${escaparHtml(carro.placa)}</option>`;
-  }
-  document.getElementById('carro').innerHTML = opcoes;
-}
-
-// O usuário logado já vem selecionado
-function preencherUsuarios() {
-  let opcoes = '';
-  for (const usuario of banco.usuarios) {
-    let selecionado = '';
-    if (usuario.id === usuarioLogado.id) {
-      selecionado = 'selected';
-    }
-    opcoes += `<option value="${usuario.id}" ${selecionado}>${escaparHtml(usuario.nome)}</option>`;
-  }
-  document.getElementById('usuario').innerHTML = opcoes;
-}
-
-// Quando vem de um clique no calendário, a data já chega preenchida
-function preencherDataDoCalendario() {
-  const data = new URLSearchParams(window.location.search).get('data');
-  if (data) {
-    document.getElementById('inicio').value = data + 'T08:00';
-    document.getElementById('fim').value = data + 'T18:00';
-  }
+// Vindo de um clique no calendário, a data já chega preenchida (agendar.html?data=2026-12-20)
+const dataDoCalendario = new URLSearchParams(window.location.search).get('data');
+if (dataDoCalendario) {
+  document.getElementById('inicio').value = dataDoCalendario + 'T08:00';
+  document.getElementById('fim').value = dataDoCalendario + 'T18:00';
 }
 
 function salvarReserva(evento) {
@@ -43,38 +18,16 @@ function salvarReserva(evento) {
     return;
   }
 
-  const reserva = {
-    id: gerarNovoId('reservas'),
-    carroId: Number(document.getElementById('carro').value),
-    usuarioId: Number(document.getElementById('usuario').value),
-    inicio: document.getElementById('inicio').value,
-    fim: document.getElementById('fim').value,
-    destino: document.getElementById('destino').value.trim(),
-    observacao: document.getElementById('observacao').value.trim(),
-    kmInicial: null,
-    kmFinal: null
-  };
-
-  const erro = validarReserva(reserva);
-  if (erro !== '') {
-    mostrarErroNoFormulario(erro);
+  // as datas vêm como texto "2026-12-20T08:00", que pode ser comparado direto
+  const inicio = document.getElementById('inicio').value;
+  const fim = document.getElementById('fim').value;
+  if (fim <= inicio) {
+    mostrarErroNoFormulario('O retorno deve ser depois da saída.');
     return;
   }
 
-  banco.reservas.push(reserva);
-  salvarBanco();
-  guardarMensagemParaProximaPagina(`Reserva salva com sucesso! ${descreverReserva(reserva)}.`);
+  guardarMensagemParaProximaPagina('Reserva salva com sucesso! O usuário foi avisado por e-mail.');
   window.location.href = 'agenda.html';
 }
 
-function iniciarTela() {
-  preencherCabecalho(usuarioLogado);
-  preencherCarros();
-  preencherUsuarios();
-  preencherDataDoCalendario();
-  document.getElementById('form-reserva').addEventListener('submit', salvarReserva);
-}
-
-if (usuarioLogado) {
-  iniciarTela();
-}
+document.getElementById('form-reserva').addEventListener('submit', salvarReserva);

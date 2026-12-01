@@ -1,99 +1,69 @@
-// Tela da Agenda: calendário do mês, lista de reservas (DataTables) e carros em uso hoje
+// Tela da Agenda: calendário do mês (montado aqui), feriados da BrasilAPI,
+// lista de reservas (no HTML, com DataTables) e carros em uso hoje (no HTML).
 
-const usuarioLogado = verificarLogin();
+// Reservas de exemplo mostradas no calendário. situacao: '' (agendada), 'em-uso', 'concluida' ou 'pendente'
+const RESERVAS = [
+  { carro: 'Civic', usuario: 'Alexandre', inicio: '2026-11-20', fim: '2026-11-21', situacao: 'concluida' },
+  { carro: 'Onix', usuario: 'João', inicio: '2026-11-28', fim: '2026-11-29', situacao: 'pendente' },
+  { carro: 'Corolla', usuario: 'Bruno', inicio: '2026-12-01', fim: '2026-12-02', situacao: 'em-uso' },
+  { carro: 'Civic', usuario: 'Maria', inicio: '2026-12-02', fim: '2026-12-02', situacao: '' },
+  { carro: 'Gol', usuario: 'Alexandre', inicio: '2026-12-11', fim: '2026-12-15', situacao: '' },
+  { carro: 'Gol', usuario: 'Bruno', inicio: '2026-12-16', fim: '2026-12-16', situacao: '' }
+];
 
 const NOMES_DOS_MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
 const DIAS_DA_SEMANA = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SAB'];
 
-let mesExibido = new Date();
-mesExibido.setDate(1);
+const hoje = new Date();
+let ano = hoje.getFullYear();
+let mes = hoje.getMonth(); // 0 = janeiro ... 11 = dezembro
 let feriados = {}; // ex.: { "2026-12-25": "Natal" }
+
+// Monta o texto "2026-12-05", no mesmo formato das datas das reservas
+function textoDaData(anoDaData, mesDaData, dia) {
+  return `${anoDaData}-${String(mesDaData + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+}
 
 /* ---------- feriados (BrasilAPI) ---------- */
 
 async function carregarFeriados() {
-  const ano = mesExibido.getFullYear();
-  const aviso = document.getElementById('aviso-feriados');
-
+  feriados = {};
   try {
     const resposta = await fetch(CONFIG.BRASIL_API_FERIADOS_URL + ano);
     const lista = await resposta.json();
-    feriados = {};
     for (const feriado of lista) {
       feriados[feriado.date] = feriado.name;
     }
-    aviso.innerHTML = '';
   } catch (erro) {
-    feriados = {};
-    aviso.innerHTML = `
-      <div class="alert alert-warning py-2 small">
-        <i class="bi bi-exclamation-triangle me-1"></i>
-        Não foi possível carregar os feriados da BrasilAPI. A agenda continua funcionando normalmente.
-      </div>`;
+    mostrarMensagem('Não foi possível carregar os feriados da BrasilAPI.', 'warning');
   }
   desenharCalendario();
 }
 
 /* ---------- calendário ---------- */
 
-function reservaAtendePesquisa(reserva) {
-  const textoPesquisado = document.getElementById('pesquisa-texto').value.trim().toLowerCase();
-  if (textoPesquisado === '') {
-    return true;
-  }
-
-  const campo = document.getElementById('pesquisa-campo').value;
-  let valor = reserva.destino;
-  if (campo === 'carro') {
-    valor = nomeDoCarro(reserva.carroId);
-  }
-  if (campo === 'usuario') {
-    valor = nomeDoUsuario(reserva.usuarioId);
-  }
-  return valor.toLowerCase().includes(textoPesquisado);
-}
-
-function reservasDoDia(data) {
-  const fimDoDia = new Date(data.getFullYear(), data.getMonth(), data.getDate(), 23, 59);
-  const lista = [];
-  for (const reserva of banco.reservas) {
-    const comecouAteOFimDoDia = textoParaData(reserva.inicio) <= fimDoDia;
-    const terminaDepoisDoInicioDoDia = textoParaData(reserva.fim) >= data;
-    if (comecouAteOFimDoDia && terminaDepoisDoInicioDoDia && reservaAtendePesquisa(reserva)) {
-      lista.push(reserva);
-    }
-  }
-  return lista;
-}
-
-function montarDiaDoCalendario(dia) {
-  const data = new Date(mesExibido.getFullYear(), mesExibido.getMonth(), dia);
-  const dataTexto = dataParaTexto(data);
+function montarDia(dia) {
+  const data = textoDaData(ano, mes, dia);
   let classes = 'dia';
-  if (dataTexto === dataParaTexto(new Date())) {
+  if (data === textoDaData(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) {
     classes += ' hoje';
   }
 
   let eventos = '';
-  if (feriados[dataTexto]) {
-    eventos += `<span class="evento feriado" title="Feriado">${escaparHtml(feriados[dataTexto])}</span>`;
+  if (feriados[data]) {
+    eventos += `<span class="evento feriado">${feriados[data]}</span>`;
   }
-  for (const reserva of reservasDoDia(data)) {
-    const texto = `${nomeDoCarro(reserva.carroId)} - ${nomeDoUsuario(reserva.usuarioId)}`;
-    const detalhes = `${texto} | ${formatarDataHora(reserva.inicio)} a ${formatarDataHora(reserva.fim)} | ${reserva.destino}`;
-    eventos += `<span class="evento ${situacaoDaReserva(reserva).classe}" title="${escaparHtml(detalhes)}">${escaparHtml(texto)}</span>`;
+  // as datas são texto "aaaa-mm-dd", então dá para comparar direto
+  for (const reserva of RESERVAS) {
+    if (reserva.inicio <= data && data <= reserva.fim) {
+      eventos += `<span class="evento ${reserva.situacao}">${reserva.carro} - ${reserva.usuario}</span>`;
+    }
   }
 
-  return `
-    <div class="${classes}" data-data="${dataTexto}">
-      <span class="numero">${dia}</span>
-      ${eventos}
-    </div>`;
+  return `<div class="${classes}" data-data="${data}"><span class="numero">${dia}</span>${eventos}</div>`;
 }
 
 function desenharCalendario() {
-  const ano = mesExibido.getFullYear();
-  const mes = mesExibido.getMonth();
   document.getElementById('titulo-mes').textContent = `${NOMES_DOS_MESES[mes]} - ${ano}`;
 
   const diaDaSemanaDoDia1 = new Date(ano, mes, 1).getDay();
@@ -108,149 +78,50 @@ function desenharCalendario() {
     html += '<div class="dia fora-do-mes"></div>';
   }
   for (let dia = 1; dia <= diasNoMes; dia++) {
-    html += montarDiaDoCalendario(dia);
+    html += montarDia(dia);
   }
-  // completa a última semana
-  let totalDeCasas = diaDaSemanaDoDia1 + diasNoMes;
-  while (totalDeCasas % 7 !== 0) {
+  // completa a última semana com espaços vazios
+  for (let casa = diaDaSemanaDoDia1 + diasNoMes; casa % 7 !== 0; casa++) {
     html += '<div class="dia fora-do-mes"></div>';
-    totalDeCasas++;
   }
 
   document.getElementById('calendario').innerHTML = html;
 }
 
-function clicarNoDia(evento) {
-  const dia = evento.target.closest('.dia[data-data]');
-  if (!dia) {
-    return;
-  }
-  if (dia.dataset.data < dataParaTexto(new Date())) {
-    mostrarMensagem('Não é possível agendar em uma data que já passou.', 'warning');
-    return;
-  }
-  window.location.href = 'agendar.html?data=' + dia.dataset.data;
-}
-
 function mudarMes(quantidade) {
-  const anoAntes = mesExibido.getFullYear();
-  mesExibido.setMonth(mesExibido.getMonth() + quantidade);
-  if (mesExibido.getFullYear() !== anoAntes) {
+  mes = mes + quantidade;
+  if (mes < 0) {
+    mes = 11;
+    ano--;
+    carregarFeriados();
+  } else if (mes > 11) {
+    mes = 0;
+    ano++;
     carregarFeriados();
   } else {
     desenharCalendario();
   }
 }
 
-/* ---------- lista de reservas ---------- */
-
-function botoesDaReserva(reserva) {
-  let botoes = '';
-  // o botão de lançar KM aparece quando a reserva já começou e o KM ainda não foi lançado
-  if (reservaJaComecou(reserva) && reserva.kmFinal === null) {
-    botoes += `<a href="lancar-km.html?id=${reserva.id}" class="btn btn-sm btn-outline-primary me-1" title="Lançar KM"><i class="bi bi-speedometer2"></i></a>`;
+// Clicar num dia abre o agendamento com a data preenchida
+document.getElementById('calendario').addEventListener('click', function (evento) {
+  const dia = evento.target.closest('[data-data]');
+  if (dia) {
+    window.location.href = 'agendar.html?data=' + dia.dataset.data;
   }
-  botoes += `<button type="button" class="btn btn-sm btn-outline-danger" data-excluir="${reserva.id}" title="Excluir reserva"><i class="bi bi-trash3"></i></button>`;
-  return botoes;
-}
+});
 
-function montarListaDeReservas() {
-  let linhas = '';
-  for (const reserva of banco.reservas) {
-    const situacao = situacaoDaReserva(reserva);
-    linhas += `
-      <tr>
-        <td data-order="${reserva.inicio}">${formatarDataHora(reserva.inicio)}</td>
-        <td data-order="${reserva.fim}">${formatarDataHora(reserva.fim)}</td>
-        <td>${escaparHtml(nomeDoCarro(reserva.carroId))}</td>
-        <td>${escaparHtml(nomeDoUsuario(reserva.usuarioId))}</td>
-        <td>${escaparHtml(reserva.destino)}</td>
-        <td><span class="badge text-bg-${situacao.cor}">${situacao.texto}</span></td>
-        <td class="text-nowrap">${botoesDaReserva(reserva)}</td>
-      </tr>`;
-  }
-  montarDataTable('tabela-reservas', linhas, 0, 'desc', 6);
-}
-
-function excluirReserva(reserva) {
-  removerPorId('reservas', reserva.id);
-  mostrarMensagem('Reserva excluída. O usuário foi avisado do cancelamento.', 'danger');
-  atualizarTela();
-}
-
-function clicarNaListaDeReservas(evento) {
-  const botao = evento.target.closest('[data-excluir]');
-  if (!botao) {
-    return;
-  }
-  const reserva = buscarPorId('reservas', botao.dataset.excluir);
-  confirmarExclusao(`Deseja excluir a reserva do ${descreverReserva(reserva)} (${nomeDoUsuario(reserva.usuarioId)})?`, function () {
-    excluirReserva(reserva);
-  });
-}
-
-/* ---------- carros em uso hoje ---------- */
-
-function desenharCarrosEmUso() {
-  const agora = new Date();
-  let cartoes = '';
-
-  for (const reserva of banco.reservas) {
-    const estaEmUso = reserva.kmFinal === null && textoParaData(reserva.inicio) <= agora && textoParaData(reserva.fim) >= agora;
-    if (!estaEmUso) {
-      continue;
-    }
-    let observacao = '';
-    if (reserva.observacao) {
-      observacao = `<br>Observação: ${escaparHtml(reserva.observacao)}`;
-    }
-    cartoes += `
-      <div class="cartao-reserva">
-        <strong>${formatarDataHora(reserva.inicio)} horas - ${escaparHtml(nomeDoUsuario(reserva.usuarioId))} - ${escaparHtml(nomeDoCarro(reserva.carroId).toUpperCase())}</strong><br>
-        Retorno: ${formatarDataHora(reserva.fim)} horas<br>
-        Destino: ${escaparHtml(reserva.destino)}
-        ${observacao}
-      </div>`;
-  }
-
-  if (cartoes === '') {
-    cartoes = '<p class="text-body-secondary mb-0">Nenhum carro em uso hoje.</p>';
-  }
-  document.getElementById('em-uso').innerHTML = cartoes;
-}
+document.getElementById('mes-anterior').addEventListener('click', function () { mudarMes(-1); });
+document.getElementById('mes-seguinte').addEventListener('click', function () { mudarMes(1); });
 
 /* ---------- troca entre calendário e lista ---------- */
 
-function trocarModoDeVisualizacao() {
-  const mostrarLista = document.getElementById('modo').value === 'lista';
+document.getElementById('modo').addEventListener('change', function () {
+  const mostrarLista = this.value === 'lista';
   document.getElementById('painel-mensal').classList.toggle('d-none', mostrarLista);
+  document.getElementById('navegacao-mes').classList.toggle('d-none', mostrarLista);
   document.getElementById('painel-lista').classList.toggle('d-none', !mostrarLista);
-  for (const elemento of document.querySelectorAll('.filtro-mensal')) {
-    elemento.classList.toggle('d-none', mostrarLista);
-  }
-}
+});
 
-function atualizarTela() {
-  preencherCabecalho(usuarioLogado);
-  desenharCalendario();
-  montarListaDeReservas();
-  desenharCarrosEmUso();
-}
-
-function iniciarTela() {
-  mostrarMensagemGuardada();
-  atualizarTela();
-  carregarFeriados();
-
-  document.getElementById('calendario').addEventListener('click', clicarNoDia);
-  document.getElementById('mes-anterior').addEventListener('click', function () { mudarMes(-1); });
-  document.getElementById('mes-seguinte').addEventListener('click', function () { mudarMes(1); });
-  document.getElementById('pesquisa-texto').addEventListener('input', desenharCalendario);
-  document.getElementById('pesquisa-campo').addEventListener('change', desenharCalendario);
-  document.getElementById('modo').addEventListener('change', trocarModoDeVisualizacao);
-  document.getElementById('tabela-reservas').addEventListener('click', clicarNaListaDeReservas);
-}
-
-if (usuarioLogado) {
-  iniciarTela();
-}
+ativarTabela('tabela-reservas');
+carregarFeriados();

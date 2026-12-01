@@ -1,4 +1,12 @@
-// Tela de login
+// Tela de login. Os usuários são de exemplo (senha 123456 para todos).
+
+const USUARIOS = [
+  { login: 'airan', senha: '123456', nome: 'Airan Arine', perfil: 'PORSCHE' },
+  { login: 'bruno', senha: '123456', nome: 'Bruno', perfil: 'BMW' },
+  { login: 'alexandre', senha: '123456', nome: 'Alexandre', perfil: 'CIVIC' },
+  { login: 'maria', senha: '123456', nome: 'Maria', perfil: 'ONIX' },
+  { login: 'joao', senha: '123456', nome: 'João', perfil: 'UNO' }
+];
 
 function entrar(evento) {
   evento.preventDefault();
@@ -7,33 +15,15 @@ function entrar(evento) {
   const login = document.getElementById('usuario').value.trim().toLowerCase();
   const senha = document.getElementById('senha').value;
 
-  if (login === '' || senha === '') {
-    mostrarErroNoFormulario('Informe usuário e senha.');
-    return;
-  }
-
-  let usuarioEncontrado = null;
-  for (const usuario of banco.usuarios) {
+  for (const usuario of USUARIOS) {
     if (usuario.login === login && usuario.senha === senha) {
-      usuarioEncontrado = usuario;
+      localStorage.setItem('voltrix-usuario', JSON.stringify({ nome: usuario.nome, perfil: usuario.perfil }));
+      guardarMensagemParaProximaPagina(`Bem-vindo(a), ${usuario.nome}!`);
+      window.location.href = 'analytics.html';
+      return;
     }
   }
-
-  if (!usuarioEncontrado) {
-    mostrarErroNoFormulario('Usuário ou senha inválidos.');
-    return;
-  }
-
-  iniciarSessao(usuarioEncontrado);
-  guardarMensagemParaProximaPagina(`Bem-vindo(a), ${usuarioEncontrado.nome}!`);
-  window.location.href = 'analytics.html';
+  mostrarErroNoFormulario('Usuário ou senha inválidos.');
 }
 
-// Quem já está logado vai direto para o sistema
-if (buscarUsuarioLogado()) {
-  window.location.replace('analytics.html');
-}
-
-ativarBotoesDeSenha();
-mostrarMensagemGuardada();
 document.getElementById('form-login').addEventListener('submit', entrar);

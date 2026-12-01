@@ -1,7 +1,4 @@
-// Tela de alterar senha. É uma simulação: confere os campos e mostra a
-// mensagem de sucesso, mas a senha de acesso continua a mesma.
-
-const usuarioLogado = verificarLogin();
+// Tela de alterar senha (simulação: confere os campos e mostra a mensagem de sucesso)
 
 function salvarNovaSenha(evento) {
   evento.preventDefault();
@@ -15,10 +12,6 @@ function salvarNovaSenha(evento) {
     mostrarErroNoFormulario('Preencha todos os campos.');
     return;
   }
-  if (novaSenha.length < 6) {
-    mostrarErroNoFormulario('A nova senha deve ter no mínimo 6 caracteres.');
-    return;
-  }
   if (novaSenha !== confirmacao) {
     mostrarErroNoFormulario('A confirmação não confere com a nova senha.');
     return;
@@ -28,12 +21,4 @@ function salvarNovaSenha(evento) {
   window.location.href = 'configuracoes.html';
 }
 
-function iniciarTela() {
-  preencherCabecalho(usuarioLogado);
-  ativarBotoesDeSenha();
-  document.getElementById('form-senha').addEventListener('submit', salvarNovaSenha);
-}
-
-if (usuarioLogado) {
-  iniciarTela();
-}
+document.getElementById('form-senha').addEventListener('submit', salvarNovaSenha);
