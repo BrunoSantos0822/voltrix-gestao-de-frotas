@@ -90,13 +90,14 @@ a { color: var(--vx-azul-medio); }
 }
 
 .logo-cabecalho img {
-  height: 56px;
+  height: 44px;
   width: auto;
   display: block;
 }
 
 /* No tema escuro a logo ganha um fundo claro para manter o azul escuro legível */
 [data-bs-theme="dark"] .logo-cabecalho img,
+[data-bs-theme="dark"] .logo-menu,
 [data-bs-theme="dark"] .logo-login {
   background: #ffffff;
   border-radius: .5rem;
@@ -147,6 +148,19 @@ a { color: var(--vx-azul-medio); }
   border: 1px solid var(--vx-borda);
   border-radius: .75rem;
   padding: 1.5rem 1rem;
+}
+
+/* Logo da nossa empresa (Voltrix) no fim do menu, como no protótipo */
+#menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-menu {
+  margin-top: auto;
+  width: 100%;
+  height: auto;
+  padding-top: 1.5rem;
 }
 
 .menu-lista {
@@ -411,6 +425,8 @@ a { color: var(--vx-azul-medio); }
   padding: 2.5rem 2rem;
 }
 
+.logo-login.logo-cliente-login { max-width: 160px; }
+
 .logo-login { max-width: 220px; width: 100%; height: auto; align-self: flex-start; }
 
 .pagina-login #rodape { grid-area: auto; }
@@ -451,7 +467,8 @@ table.dataTable { width: 100% !important; }
 
   #cabecalho { flex-wrap: wrap; }
   .titulo-sistema { order: 3; width: 100%; font-size: .85rem; }
-  .logo-cabecalho img { height: 40px; }
+  .logo-cabecalho img { height: 32px; }
+  .logo-menu { display: none; }
   .caixa-usuario { padding: .35rem .75rem; }
 
   #menu { padding: .5rem; }

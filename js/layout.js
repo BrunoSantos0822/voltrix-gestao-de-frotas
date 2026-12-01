@@ -119,7 +119,7 @@ function montarLayout(paginaAtiva) {
 
   const naoLidas = quantidadeNaoLidas(u);
   document.getElementById('cabecalho').innerHTML =
-    '<a href="analytics.html" class="logo-cabecalho" title="Voltrix – Gestão de Frotas"><img src="img/logo-voltrix.png" alt="Voltrix – Gestão de Frotas"></a>' +
+    '<a href="analytics.html" class="logo-cabecalho" title="Página inicial"><img src="img/logo-cliente-unisenai.png" alt="Logo do cliente: UniSENAI"></a>' +
     '<p class="titulo-sistema mb-0">SISTEMA DE CONTROLE DE FROTA</p>' +
     '<div class="caixa-usuario">' +
     '  <span class="avatar"><i class="bi bi-person-fill"></i></span>' +
@@ -135,7 +135,8 @@ function montarLayout(paginaAtiva) {
       '<li><a href="' + item.href + '" class="' + (item.pagina === paginaAtiva ? 'ativo' : '') + '"' +
       (item.pagina === paginaAtiva ? ' aria-current="page"' : '') + '><i class="bi ' + item.icone + '"></i>' + item.titulo + '</a></li>'
     ).join('') +
-    '</ul></nav>';
+    '</ul></nav>' +
+    '<img src="img/logo-voltrix.png" alt="Voltrix – Gestão de Frotas" class="logo-menu">';
 
   document.getElementById('rodape').innerHTML =
     '<span>Voltrix Gestão de Frotas © ' + new Date().getFullYear() + '</span>';
