@@ -31,6 +31,10 @@ Usuários de demonstração (senha `123456` para todos):
 | maria | ONIX |
 | joao | UNO (tem um KM pendente, para demonstrar o bloqueio de agendamento) |
 
+### Onde os dados ficam salvos
+
+O trabalho usa só HTML, CSS e JavaScript (sem servidor nem banco de dados), então o sistema **simula** o uso da plataforma. Carros, reservas e usuários cadastrados ficam no `localStorage`, uma memória do próprio navegador. Por isso, o que uma pessoa cadastra aparece só no navegador dela, e não para os colegas.
+
 Para recomeçar com os dados de demonstração, limpe os dados do site no navegador.
 
 ### Chave da API Ninjas
@@ -76,10 +80,9 @@ Arquivos de `js/comum/`, na ordem em que as páginas carregam:
 | `tema.js` | Tema claro/escuro (carregado no `<head>` para a página já abrir com o tema certo) |
 | `config.js` | Chave e endereços das APIs |
 | `datas.js` | Funções para formatar e converter datas |
-| `banco.js` | Dados de demonstração, leitura e gravação no `localStorage`, sessão e logs |
-| `permissoes.js` | Perfis (UNO a PORSCHE) e o que cada um pode fazer |
+| `banco.js` | Dados de exemplo, notificações de exemplo, carregar e salvar no `localStorage` e sessão (quem está logado) |
+| `permissoes.js` | Descrição dos perfis (UNO a PORSCHE) e quem é administrador |
 | `regras.js` | Regras das reservas: situação, reserva duplicada e KM pendente |
-| `alertas.js` | Notificações e alertas (reserva próxima, KM pendente, seguro e revisão) |
 | `interface.js` | Partes comuns das telas: login obrigatório, cabeçalho, mensagens, confirmação de exclusão e DataTables |
 
 Cada arquivo de `js/telas/` segue o mesmo formato:
@@ -91,7 +94,13 @@ Cada arquivo de `js/telas/` segue o mesmo formato:
 
 O cabeçalho, o menu e o rodapé estão escritos no HTML de cada página. O JavaScript só preenche o nome, o perfil e o número de notificações.
 
-## Requisitos funcionais atendidos
+## O que funciona e o que é simulado
+
+Funciona de verdade: login com mostrar/ocultar senha, menu, mensagens de sucesso e de erro, cadastro de carros, reservas e usuários, lançamento de KM, bloqueio de reserva duplicada e de agendamento com KM pendente, DataTables, API Ninjas, BrasilAPI, modo escuro persistente e layout responsivo.
+
+É simulado (dados fixos de exemplo): gráficos do Analytics, logs, notificações e envio de e-mail, e a troca de senha (mostra a mensagem de sucesso, mas a senha continua a mesma). Dos perfis, a única regra aplicada é que somente o PORSCHE vê as telas de Usuários e Logs.
+
+## Requisitos funcionais (documento de projeto)
 
 - Cadastro de usuários pelo administrador (perfil PORSCHE)
 - Controle de permissões por perfil: UNO, ONIX, CIVIC, BMW e PORSCHE

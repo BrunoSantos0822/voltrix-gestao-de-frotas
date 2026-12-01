@@ -10,17 +10,8 @@ function preencherCarros() {
   document.getElementById('carro').innerHTML = opcoes;
 }
 
-// UNO só agenda para si mesmo; a partir do ONIX pode agendar para outros
+// O usuário logado já vem selecionado
 function preencherUsuarios() {
-  const campoUsuario = document.getElementById('usuario');
-
-  if (!podeAgendarParaOutros(usuarioLogado)) {
-    campoUsuario.innerHTML = `<option value="${usuarioLogado.id}">${escaparHtml(usuarioLogado.nome)}</option>`;
-    campoUsuario.disabled = true;
-    document.getElementById('ajuda-usuario').textContent = `Seu perfil (${usuarioLogado.perfil}) permite agendar somente para você.`;
-    return;
-  }
-
   let opcoes = '';
   for (const usuario of banco.usuarios) {
     let selecionado = '';
@@ -29,7 +20,7 @@ function preencherUsuarios() {
     }
     opcoes += `<option value="${usuario.id}" ${selecionado}>${escaparHtml(usuario.nome)}</option>`;
   }
-  campoUsuario.innerHTML = opcoes;
+  document.getElementById('usuario').innerHTML = opcoes;
 }
 
 // Quando vem de um clique no calendário, a data já chega preenchida
@@ -53,7 +44,7 @@ function salvarReserva(evento) {
   }
 
   const reserva = {
-    id: 0,
+    id: gerarNovoId('reservas'),
     carroId: Number(document.getElementById('carro').value),
     usuarioId: Number(document.getElementById('usuario').value),
     inicio: document.getElementById('inicio').value,
@@ -70,12 +61,8 @@ function salvarReserva(evento) {
     return;
   }
 
-  reserva.id = gerarNovoId('reservas');
   banco.reservas.push(reserva);
   salvarBanco();
-
-  registrarLog('CRIAR', 'Reserva', `${descreverReserva(reserva)} para ${nomeDoUsuario(reserva.usuarioId)}`);
-  notificar(reserva.usuarioId, 'efetuada', `Reserva efetuada: ${descreverReserva(reserva)} (destino ${reserva.destino}).`);
   guardarMensagemParaProximaPagina(`Reserva salva com sucesso! ${descreverReserva(reserva)}.`);
   window.location.href = 'agenda.html';
 }

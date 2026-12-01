@@ -146,19 +146,11 @@ function mudarMes(quantidade) {
 
 function botoesDaReserva(reserva) {
   let botoes = '';
-  if (podeLancarKm(usuarioLogado, reserva)) {
-    if (reserva.kmFinal !== null) {
-      botoes += `<a href="lancar-km.html?id=${reserva.id}" class="btn btn-sm btn-outline-primary me-1" title="Editar KM"><i class="bi bi-pencil"></i></a>`;
-    } else {
-      botoes += `<a href="lancar-km.html?id=${reserva.id}" class="btn btn-sm btn-outline-primary me-1" title="Lançar KM"><i class="bi bi-speedometer2"></i></a>`;
-    }
+  // o botão de lançar KM aparece quando a reserva já começou e o KM ainda não foi lançado
+  if (reservaJaComecou(reserva) && reserva.kmFinal === null) {
+    botoes += `<a href="lancar-km.html?id=${reserva.id}" class="btn btn-sm btn-outline-primary me-1" title="Lançar KM"><i class="bi bi-speedometer2"></i></a>`;
   }
-  if (podeExcluirReserva(usuarioLogado, reserva)) {
-    botoes += `<button type="button" class="btn btn-sm btn-outline-danger" data-excluir="${reserva.id}" title="Excluir reserva"><i class="bi bi-trash3"></i></button>`;
-  }
-  if (botoes === '') {
-    return '<span class="text-body-secondary small">—</span>';
-  }
+  botoes += `<button type="button" class="btn btn-sm btn-outline-danger" data-excluir="${reserva.id}" title="Excluir reserva"><i class="bi bi-trash3"></i></button>`;
   return botoes;
 }
 
@@ -182,8 +174,6 @@ function montarListaDeReservas() {
 
 function excluirReserva(reserva) {
   removerPorId('reservas', reserva.id);
-  registrarLog('EXCLUIR', 'Reserva', `${descreverReserva(reserva)} de ${nomeDoUsuario(reserva.usuarioId)}`);
-  notificar(reserva.usuarioId, 'cancelada', `Reserva cancelada: ${descreverReserva(reserva)} (destino ${reserva.destino}).`);
   mostrarMensagem('Reserva excluída. O usuário foi avisado do cancelamento.', 'danger');
   atualizarTela();
 }

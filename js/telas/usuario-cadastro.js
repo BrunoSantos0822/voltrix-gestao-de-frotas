@@ -13,7 +13,7 @@ function preencherPerfis() {
 
 function mostrarDescricaoDoPerfil() {
   const perfil = document.getElementById('perfil').value;
-  document.getElementById('descricao-perfil').textContent = PERFIS[perfil].descricao;
+  document.getElementById('descricao-perfil').textContent = PERFIS[perfil];
 }
 
 function preencherFormulario(usuario) {
@@ -24,16 +24,6 @@ function preencherFormulario(usuario) {
   document.getElementById('login').value = usuario.login;
   document.getElementById('perfil').value = usuario.perfil;
   document.getElementById('ajuda-senha').textContent = 'Deixe em branco para manter a senha atual.';
-}
-
-function loginJaExiste(login) {
-  for (const usuario of banco.usuarios) {
-    const outroUsuario = !usuarioEmEdicao || usuario.id !== usuarioEmEdicao.id;
-    if (outroUsuario && usuario.login === login) {
-      return true;
-    }
-  }
-  return false;
 }
 
 function salvarUsuario(evento) {
@@ -47,18 +37,7 @@ function salvarUsuario(evento) {
     return;
   }
 
-  const login = document.getElementById('login').value.trim().toLowerCase();
-  const perfil = document.getElementById('perfil').value;
   const senha = document.getElementById('senha').value;
-
-  if (loginJaExiste(login)) {
-    mostrarErroNoFormulario(`O usuário "${login}" já existe. Escolha outro login.`);
-    return;
-  }
-  if (usuarioEmEdicao && usuarioEmEdicao.id === usuarioLogado.id && perfil !== 'PORSCHE') {
-    mostrarErroNoFormulario('Você não pode retirar o perfil master do próprio usuário.');
-    return;
-  }
 
   let usuario = usuarioEmEdicao;
   if (!usuario) {
@@ -67,18 +46,13 @@ function salvarUsuario(evento) {
   }
   usuario.nome = document.getElementById('nome').value.trim();
   usuario.email = document.getElementById('email').value.trim();
-  usuario.login = login;
-  usuario.perfil = perfil;
+  usuario.login = document.getElementById('login').value.trim().toLowerCase();
+  usuario.perfil = document.getElementById('perfil').value;
   if (senha !== '') {
     usuario.senha = senha;
   }
   salvarBanco();
 
-  if (usuarioEmEdicao) {
-    registrarLog('EDITAR', 'Usuário', `${usuario.nome} (${usuario.perfil})`);
-  } else {
-    registrarLog('CRIAR', 'Usuário', `${usuario.nome} (${usuario.perfil})`);
-  }
   guardarMensagemParaProximaPagina(`Usuário ${usuario.nome} salvo com sucesso!`);
   window.location.href = 'usuarios.html';
 }
@@ -102,6 +76,6 @@ function iniciarTela() {
   document.getElementById('form-usuario').addEventListener('submit', salvarUsuario);
 }
 
-if (usuarioLogado && verificarPermissao(podeGerenciarUsuarios(usuarioLogado))) {
+if (usuarioLogado && verificarPermissao(ehAdministrador(usuarioLogado))) {
   iniciarTela();
 }

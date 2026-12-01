@@ -9,10 +9,6 @@ function dataParaTexto(data) {
   return `${data.getFullYear()}-${doisDigitos(data.getMonth() + 1)}-${doisDigitos(data.getDate())}`;
 }
 
-function dataHoraParaTexto(data) {
-  return `${dataParaTexto(data)}T${doisDigitos(data.getHours())}:${doisDigitos(data.getMinutes())}`;
-}
-
 function textoParaData(texto) {
   if (!texto) {
     return null;

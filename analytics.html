@@ -7,7 +7,7 @@
   <link rel="icon" href="img/logo-voltrix.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
   <script src="js/comum/tema.js"></script>
 </head>
 <body>
@@ -42,13 +42,7 @@
     </aside>
 
     <main id="conteudo">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <h1 class="h3 mb-0 text-marca">Analytics <small class="fs-6 text-body-secondary" id="ano-atual"></small></h1>
-        <div class="d-flex align-items-center gap-2">
-          <label for="filtro-mes" class="form-label mb-0">Mês:</label>
-          <select id="filtro-mes" class="form-select form-select-sm w-auto"></select>
-        </div>
-      </div>
+      <h1 class="h3 mb-3 text-marca">Analytics <small class="fs-6 text-body-secondary" id="ano-atual"></small></h1>
 
       <div class="grade-graficos">
         <section class="painel p-3">
@@ -56,7 +50,7 @@
           <div id="grafico-uso"></div>
         </section>
         <section class="painel p-3">
-          <h2 class="h6">Carros mais usados <small class="text-body-secondary rotulo-mes"></small></h2>
+          <h2 class="h6">Carros mais usados</h2>
           <div id="grafico-carros"></div>
         </section>
         <section class="painel p-3">
@@ -64,7 +58,7 @@
           <div id="grafico-km"></div>
         </section>
         <section class="painel p-3">
-          <h2 class="h6">Usuários que mais agendam veículos <small class="text-body-secondary rotulo-mes"></small></h2>
+          <h2 class="h6">Usuários que mais agendam veículos</h2>
           <div id="grafico-usuarios"></div>
         </section>
       </div>
@@ -86,7 +80,6 @@
   <script src="js/comum/banco.js"></script>
   <script src="js/comum/permissoes.js"></script>
   <script src="js/comum/regras.js"></script>
-  <script src="js/comum/alertas.js"></script>
   <script src="js/comum/interface.js"></script>
   <script src="js/telas/analytics.js"></script>
 </body>

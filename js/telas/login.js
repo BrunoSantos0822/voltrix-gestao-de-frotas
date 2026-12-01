@@ -25,7 +25,6 @@ function entrar(evento) {
   }
 
   iniciarSessao(usuarioEncontrado);
-  registrarLog('LOGIN', 'Sessão', 'Entrou no sistema');
   guardarMensagemParaProximaPagina(`Bem-vindo(a), ${usuarioEncontrado.nome}!`);
   window.location.href = 'analytics.html';
 }

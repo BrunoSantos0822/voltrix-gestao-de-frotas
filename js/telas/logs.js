@@ -1,6 +1,19 @@
-// Tela de logs (somente perfil PORSCHE): todas as operações registradas, com DataTables
+// Tela de logs (somente perfil PORSCHE). Os registros são de exemplo,
+// para mostrar como ficaria o histórico de operações do sistema.
 
 const usuarioLogado = verificarLogin();
+
+const LOGS_DE_EXEMPLO = [
+  { data: '2026-11-28T08:02', usuario: 'Airan Arine', acao: 'LOGIN', item: 'Sessão', detalhe: 'Entrou no sistema' },
+  { data: '2026-11-28T08:10', usuario: 'Airan Arine', acao: 'CRIAR', item: 'Carro', detalhe: 'Civic (HND7C88)' },
+  { data: '2026-11-28T08:15', usuario: 'Airan Arine', acao: 'CRIAR', item: 'Usuário', detalhe: 'João (UNO)' },
+  { data: '2026-11-28T09:30', usuario: 'Alexandre', acao: 'CRIAR', item: 'Reserva', detalhe: 'Gol para Curitiba' },
+  { data: '2026-11-29T14:05', usuario: 'Maria', acao: 'EXCLUIR', item: 'Reserva', detalhe: 'Onix para Itajaí' },
+  { data: '2026-11-30T18:20', usuario: 'Alexandre', acao: 'CRIAR', item: 'KM', detalhe: 'Civic: 78.600 km → 78.950 km' },
+  { data: '2026-11-30T18:45', usuario: 'Bruno', acao: 'EDITAR', item: 'KM', detalhe: 'Civic: 78.600 km → 78.950 km' },
+  { data: '2026-12-01T07:55', usuario: 'Bruno', acao: 'EDITAR', item: 'Carro', detalhe: 'Corolla (QWE4R56)' },
+  { data: '2026-12-01T08:00', usuario: 'Airan Arine', acao: 'LOGOUT', item: 'Sessão', detalhe: 'Saiu do sistema' }
+];
 
 const CORES_DAS_ACOES = {
   CRIAR: 'success',
@@ -12,16 +25,14 @@ const CORES_DAS_ACOES = {
 
 function montarListaDeLogs() {
   let linhas = '';
-  for (const log of banco.logs) {
-    // o id no fim garante a ordem certa de logs no mesmo minuto
-    const ordem = `${log.data}-${String(log.id).padStart(6, '0')}`;
+  for (const log of LOGS_DE_EXEMPLO) {
     linhas += `
       <tr>
-        <td data-order="${ordem}">${formatarDataHora(log.data)}</td>
-        <td>${escaparHtml(log.usuario)}</td>
+        <td data-order="${log.data}">${formatarDataHora(log.data)}</td>
+        <td>${log.usuario}</td>
         <td><span class="badge text-bg-${CORES_DAS_ACOES[log.acao]}">${log.acao}</span></td>
-        <td>${escaparHtml(log.item)}</td>
-        <td>${escaparHtml(log.detalhe)}</td>
+        <td>${log.item}</td>
+        <td>${log.detalhe}</td>
       </tr>`;
   }
   montarDataTable('tabela-logs', linhas, 0, 'desc');
@@ -32,6 +43,6 @@ function iniciarTela() {
   montarListaDeLogs();
 }
 
-if (usuarioLogado && verificarPermissao(podeVerLogs(usuarioLogado))) {
+if (usuarioLogado && verificarPermissao(ehAdministrador(usuarioLogado))) {
   iniciarTela();
 }

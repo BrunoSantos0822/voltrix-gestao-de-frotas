@@ -35,13 +35,17 @@ function preencherCabecalho(usuario) {
   document.getElementById('perfil-usuario').textContent = 'Perfil ' + usuario.perfil;
 
   const contador = document.getElementById('contador-notificacoes');
-  const naoLidas = contarNotificacoesNaoLidas(usuario);
+  let naoLidas = 0;
+  for (const notificacao of notificacoesDoUsuario(usuario)) {
+    if (!notificacao.lida) {
+      naoLidas++;
+    }
+  }
   contador.textContent = naoLidas;
   contador.classList.toggle('d-none', naoLidas === 0);
 }
 
 function sair() {
-  registrarLog('LOGOUT', 'Sessão', 'Saiu do sistema');
   encerrarSessao();
   window.location.href = 'index.html';
 }
