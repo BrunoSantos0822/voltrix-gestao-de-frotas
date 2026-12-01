@@ -43,6 +43,9 @@ body {
 
 a { color: var(--vx-azul-medio); }
 
+/* nenhuma imagem passa da largura do espaço onde está */
+img { max-width: 100%; height: auto; }
+
 .text-marca { color: var(--vx-azul-escuro); }
 
 /* Botões principais na cor da marca */
